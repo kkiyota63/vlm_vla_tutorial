@@ -1,0 +1,23 @@
+# Colab ローカルランタイム（Google 公式イメージ）
+# 使い方:
+#   docker compose up
+#   → ログに表示される http://127.0.0.1:9000/?token=... を
+#     Colab の「接続 → ローカルランタイムに接続」に貼り付ける
+services:
+  colab-runtime:
+    image: us-docker.pkg.dev/colab-images/public/runtime
+    ports:
+      - "127.0.0.1:9000:8080"
+    volumes:
+      # HuggingFace のモデルキャッシュを永続化（コンテナを作り直しても再ダウンロード不要）
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:
