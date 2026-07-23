@@ -7,7 +7,9 @@ services:
   colab-runtime:
     image: us-docker.pkg.dev/colab-images/public/runtime
     ports:
-      - "127.0.0.1:9000:8080"
+      # LAN 内の他のマシンから接続するため全インターフェースにバインドする
+      # （信頼できないネットワークでは "127.0.0.1:9000:8080" に戻して SSH フォワードを使うこと）
+      - "9000:8080"
     volumes:
       # HuggingFace のモデルキャッシュを永続化（コンテナを作り直しても再ダウンロード不要）
       - hf-cache:/root/.cache/huggingface
